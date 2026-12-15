@@ -11,9 +11,10 @@ Skills for Claude Code and Codex that run Neutron's engineering workflows. This 
 ## Layout
 
 - `plugins/neutron/skills/<name>/SKILL.md`: one folder per skill, in the open Agent Skills format both agents read. Detail an agent needs only sometimes goes in `references/` next to it, one level deep.
-- `plugins/neutron/.claude-plugin/plugin.json` (Claude Code) and `plugins/neutron/plugin.json` (Codex): the plugin manifests. Keep name and version identical.
+- `plugins/neutron/.claude-plugin/plugin.json` (Claude Code) and `plugins/neutron/.codex-plugin/plugin.json` (Codex): the plugin manifests. Keep name and version identical.
 - `.claude-plugin/marketplace.json` (Claude Code) and `.agents/plugins/marketplace.json` (Codex): this repo as a marketplace for both agents.
-- `scripts/check.mjs`: validation; CI runs it on every PR.
+- `plugins/neutron/hooks/hooks.json` runs `plugins/neutron/scripts/check-update.mjs` at session start. Keep the Codex manifest in `.codex-plugin/`. A root `plugin.json` takes precedence and disables bundled hooks in Codex.
+- `scripts/check.mjs` and `scripts/test-update.mjs` validate the plugin and exercise updates in CI.
 
 ## Commands
 
@@ -44,5 +45,5 @@ Skills for Claude Code and Codex that run Neutron's engineering workflows. This 
 
 ## Releasing
 
-- Bump `version` in both plugin manifests in the PR that changes a skill. Installed copies update only when the version changes, and CI fails a PR that changes a skill without a bump.
-- Run `node scripts/check.mjs` and `claude plugin validate .` before merging.
+- Bump `version` in both plugin manifests in the PR that changes a skill, hook or bundled script. Installed copies update only when the version changes, and CI fails a PR that changes a skill without a bump.
+- Run `node scripts/check.mjs`, `node --test scripts/test-update.mjs` and `claude plugin validate .` before merging.

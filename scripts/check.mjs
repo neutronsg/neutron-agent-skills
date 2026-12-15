@@ -1,5 +1,5 @@
 // Checks the skills repo: marketplace and plugin manifests, every SKILL.md and links to reference files.
-// Usage: node scripts/check.mjs [--base <git ref>]  (with --base, a change to skills must bump the version)
+// Usage: node scripts/check.mjs [--base <git ref>]  (with --base, a plugin change must bump the version)
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -22,7 +22,7 @@ for (const [name, src] of plugins) {
   const dir = join(root, src);
   if (!existsSync(dir)) { errors.push(`plugin "${name}": ${src} does not exist`); continue; }
   const versions = new Set();
-  for (const m of [".claude-plugin/plugin.json", "plugin.json"]) {
+  for (const m of [".claude-plugin/plugin.json", ".codex-plugin/plugin.json"]) {
     const man = json(join(src, m));
     if (man && man.name !== name) errors.push(`${src}/${m}: name must be "${name}"`);
     if (man) versions.add(man.version);
@@ -60,16 +60,16 @@ for (const s of skills) {
   if (/`(git (push|commit)|gh pr create|glab mr create)\b/.test(text) && !(manualClaude && manualCodex)) errors.push(`${rel}: it commits, pushes or opens a PR, so set disable-model-invocation: true and allow_implicit_invocation: false`);
 }
 
-// A PR that changes a skill must bump the version, or installed copies never update.
+// A PR that changes plugin files must bump the version, or installed copies never update.
 const b = process.argv.indexOf("--base");
 if (b > 0) {
   const base = process.argv[b + 1];
   const git = (...a) => execFileSync("git", a, { cwd: root, encoding: "utf8" });
-  const changed = git("diff", "--name-only", git("merge-base", base, "HEAD").trim()).split("\n").filter((f) => /^plugins\/[^/]+\/skills\//.test(f));
-  const baseVersion = JSON.parse(git("show", `${base}:plugins/neutron/plugin.json`)).version;
+  const changed = git("diff", "--name-only", git("merge-base", base, "HEAD").trim()).split("\n").filter((f) => /^plugins\/[^/]+\//.test(f));
+  const baseVersion = JSON.parse(git("show", `${base}:plugins/neutron/.claude-plugin/plugin.json`)).version;
   const num = (v) => v.split(".").map(Number), [a, c] = [num(baseVersion), num(plugins.version)];
   const higher = c[0] - a[0] || c[1] - a[1] || c[2] - a[2];
-  if (changed.length && higher <= 0) errors.push(`skills changed (${changed.length} files) but the version ${plugins.version} is not above ${baseVersion}; bump it in both plugin.json files`);
+  if (changed.length && higher <= 0) errors.push(`plugin changed (${changed.length} files) but the version ${plugins.version} is not above ${baseVersion}; bump it in both plugin.json files`);
   else if (higher < 0) errors.push(`version ${plugins.version} is lower than ${baseVersion} on ${base}`);
 }
 

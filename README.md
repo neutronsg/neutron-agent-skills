@@ -21,7 +21,7 @@ Install Neutron's agent skills from the public GitHub repository neutronsg/neutr
 - If you are Claude Code, run: claude plugin marketplace add neutronsg/neutron-agent-skills, then: claude plugin install neutron@neutron
 - If you are Codex, run: codex plugin marketplace add neutronsg/neutron-agent-skills, then: codex plugin add neutron@neutron
 If Claude Code's marketplace step fails because there is no GitHub SSH key, set CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1 for that command and retry.
-Then list the installed plugins to confirm neutron is there, and tell me how to load it (a new session, or /reload-plugins in Claude Code).
+List the installed version of neutron@neutron. Explain how to load it and where to review the automatic update hook. Leave hook approval to me.
 Don't change any other settings.
 ```
 
@@ -54,11 +54,20 @@ Skills also start on their own when a request matches their description, except 
 
 ## Update
 
-All five skills ship together. Compare the installed version of `neutron@neutron` with [the version on main](https://github.com/neutronsg/neutron-agent-skills/blob/main/plugins/neutron/plugin.json).
+All five skills ship together. Compare `neutron@neutron` with [the published version](https://github.com/neutronsg/neutron-agent-skills/blob/main/plugins/neutron/.claude-plugin/plugin.json). If you have a version older than 1.6.0, use the commands below once to get the updater.
+
+### Automatic updates
+
+The [SessionStart hook](plugins/neutron/hooks/hooks.json) runs a [background check](plugins/neutron/scripts/check-update.mjs) for the user installation from this marketplace. It needs Node.js 18+ and the corresponding CLI on your PATH.
+
+- **Codex** — Review the hook in `/hooks` or Settings → Hooks. Codex skips untrusted hooks and may ask again after a plugin update. Codex also refreshes Git marketplaces independently.
+- **Claude Code** — Allow plugin hooks. The check respects an explicitly disabled marketplace auto-update setting. You can also enable Claude Code’s own updates in `/plugin` → Marketplaces → `neutron`.
+- After a successful check the hook waits 24 hours. It reads the public version from GitHub, runs the client’s update commands only for a newer version and checks the installed version again. It sends no project files or prompts. Each client keeps its own check time and failure count in the plugin data directory.
+- A failed check leaves the session running. The next session after an hour retries. The hook reports an update or a third consecutive failure. To disable this hook’s checks, set `NEUTRON_DISABLE_AUTO_UPDATE=1` before launching the client. Native client updates have separate settings.
+
+### Manual update
 
 **Claude Code**
-
-Open `/plugin` → Marketplaces → `neutron` and [enable auto-update](https://code.claude.com/docs/en/plugins/install#turn-auto-update-on-or-off-for-a-marketplace) once. Claude Code then checks for updates after a session starts. To update immediately, run both commands before checking the installed version.
 
 ```bash
 claude plugin marketplace update neutron
@@ -70,7 +79,7 @@ Run `/reload-plugins` in your session or restart Claude Code.
 
 **Codex**
 
-Codex checks configured Git marketplaces in the background on startup. To update immediately and verify the installed version, run these commands.
+To update immediately and verify the installed version, run these commands.
 
 ```bash
 codex plugin marketplace upgrade neutron

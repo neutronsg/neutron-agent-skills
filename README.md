@@ -54,8 +54,30 @@ Skills also start on their own when a request matches their description, except 
 
 ## Update
 
-- Claude Code: `claude plugin marketplace update neutron`, then `claude plugin update neutron@neutron`. Start a new session to load the update.
-- Codex: `codex plugin marketplace upgrade neutron`, then `codex plugin add neutron@neutron` again. The first command only refreshes the list.
+All five skills ship together. Compare the installed version of `neutron@neutron` with [the version on main](https://github.com/neutronsg/neutron-agent-skills/blob/main/plugins/neutron/plugin.json).
+
+**Claude Code**
+
+Open `/plugin` → Marketplaces → `neutron` and [enable auto-update](https://code.claude.com/docs/en/plugins/install#turn-auto-update-on-or-off-for-a-marketplace) once. Claude Code then checks for updates after a session starts. To update immediately, run both commands before checking the installed version.
+
+```bash
+claude plugin marketplace update neutron
+claude plugin update neutron@neutron
+claude plugin list
+```
+
+Run `/reload-plugins` in your session or restart Claude Code.
+
+**Codex**
+
+Codex checks configured Git marketplaces in the background on startup. To update immediately and verify the installed version, run these commands.
+
+```bash
+codex plugin marketplace upgrade neutron
+codex plugin list -m neutron --json
+```
+
+Check the `installed` entry for `neutron@neutron` and start a new session. If an older CLI still shows the previous version, run `codex plugin add neutron@neutron` again and recheck.
 
 ## Contributing
 

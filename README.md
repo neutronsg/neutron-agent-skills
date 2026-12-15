@@ -59,4 +59,4 @@ Skills also start on their own when a request matches their description, except 
 
 ## Contributing
 
-How skills are written and changed: [AGENTS.md](AGENTS.md).
+See [AGENTS.md](AGENTS.md) for the writing rules. Use the [synthetic scenarios](evaluations.md) to compare behaviour when changing a skill or a model.

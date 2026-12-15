@@ -27,7 +27,12 @@ Safeguard tests (only for the areas the diff touches)
 
 Not verified
 - <what you could not check, and why>
+
+AI review record for the PR
+<reviewed head SHA> · <recommendation> · <checks covered and evidence links> · <remaining gaps or none>
 ```
+
+Give the engineer the record as text. Keep the human approval separate. For a pasted diff with no verified head, mark the record unverified.
 
 Lead with the recommendation for the reviewed commit. For a batch, give each PR a row with its SHA, recommendation and decisive reason.
 

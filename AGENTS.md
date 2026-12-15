@@ -5,6 +5,7 @@ Skills for Claude Code and Codex that run Neutron's engineering workflows. This 
 ## Docs in this repo
 
 - `README.md`: what the skills do and how engineers install, use and update them.
+- `evaluations.md`: synthetic cases and scoring criteria for the five skills.
 - `AGENTS.md`: how to write and change skills. `CLAUDE.md` imports it for Claude Code.
 
 ## Layout
@@ -22,7 +23,7 @@ Skills for Claude Code and Codex that run Neutron's engineering workflows. This 
 ## Skills stand alone
 
 - Each skill carries everything it needs: inputs, steps, the checks it applies, what not to do, and the report. It doesn't fetch rules from anywhere at run time.
-- The skills implement workflows from Neutron's engineering handbook. When the handbook changes a step or a rule a skill applies, update the skill in the same week; nothing checks this automatically.
+- The skills implement workflows from Neutron's engineering handbook. When the handbook changes a step or a rule a skill applies, update the skill alongside the handbook. The handbook checks prompt and skill compatibility on PRs. Use `evaluations.md` to check behaviour separately.
 - Write the checks as steps an agent can follow, not as copied rule text or rule IDs, so the skill reads on its own.
 
 ## Writing a skill

@@ -10,7 +10,8 @@ Map each SSAT item to the areas below by its statement. These are the checks tha
   - `gh api repos/<owner>/<repo>/rules/branches/<branch>` shows which rules apply, but not who can bypass them.
   - On GitLab, read the protected-branches API and the project's approval rules.
   - Bypass lists and classic protection need admin access. A 403 or 404 means you couldn't check, not that the branch is unprotected: mark the line as needing evidence.
-- Every PR merged since the previous SSAT (ask for its date) had an AI review run and a human approval. List them with `gh pr list --state merged --search "merged:>=<date>" --limit 500 --json number,reviews,mergedAt` and page further if the list hits its limit.
+- List PRs merged since the previous SSAT (ask for its date) with `gh pr list --state merged --search "merged:>=<date>" --limit 500 --json number,headRefOid,reviews,mergedAt` and page further if the list hits its limit.
+- Check each PR's description, comments and linked evidence for the AI review record. Match the reviewed head SHA to the final PR head, check the recommendation, evidence, covered code items and remaining gaps, and verify human approval separately. On GitLab use the MR's source SHA, notes and approval history. If the record is missing, inaccessible or stale, report Needs evidence and name the PR. Never infer an AI review from a human approval.
 - SAST, dependency scanning and secret scanning run on every PR and fail it on a serious finding. A report-only scan is a gap. Find the workflow file and a recent run that shows it.
 - New or upgraded dependencies are checked before merge.
 

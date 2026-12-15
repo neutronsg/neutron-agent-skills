@@ -30,7 +30,7 @@ Agents leave plans, summaries and analyses behind, and docs drift from the code 
 ## 1. Confirm the release is merged back
 
 - `git fetch --prune --tags`. Check the released commit is on `main`: `git merge-base --is-ancestor <released-tag-or-sha> origin/main`.
-- If it isn't, stop and say so: closeout runs on what is in production.
+- If it isn't, stop and report the missing merge-back. Resolve both production references to commits before creating a branch. Stop if either is unavailable.
 - Confirm `origin` is the project's repository (`git remote -v`), and that the docs branch exists neither locally nor on the remote: `git rev-parse --verify --quiet refs/heads/docs/<version>-closeout` and `git ls-remote --heads origin docs/<version>-closeout` must both print nothing. If either finds it, stop and ask.
 - Create the worktree: `git worktree add -b docs/<version>-closeout <path> origin/main`.
 
@@ -42,7 +42,7 @@ Agents leave plans, summaries and analyses behind, and docs drift from the code 
 
 ## 3. Check each doc against the code
 
-Start with what the release changed, `git diff --stat <previous-production>..origin/main`, since that's where drift is likeliest. Then cover every doc, because orphans from earlier releases matter too.
+Start with what the release changed, `git diff --stat <previous-production>..<released-tag-or-sha>`, since that's where drift is likeliest. Then cover every doc, because orphans from earlier releases matter too.
 
 For each doc, check that:
 - commands, scripts, file paths, environment variables, endpoints and job names it mentions exist in the code on `main`;

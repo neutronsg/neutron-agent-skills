@@ -4,7 +4,7 @@ Use the same structure for the PR description and for the inspection record when
 
 ```text
 Docs closeout: <version>
-main at <SHA> · Previous production: <tag or SHA> · Release diff: <n> files changed
+main at <SHA> · Released: <tag or SHA> · Previous production: <tag or SHA> · Release diff: <n> files changed
 
 Files
 | File | Action | Reason |

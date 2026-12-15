@@ -66,4 +66,4 @@ Judge findings against the agreed scope and project rules. Include an inherited 
 
 ## 5. Report
 
-Write the report in the format in [references/report.md](references/report.md), in the language the user wrote in. Then stop. Don't offer to fix, approve or merge.
+Write the report in the format in [references/report.md](references/report.md), in the language the user wrote in. Include a short record for the engineer to attach to the PR after review. Use the final reviewed head SHA, recommendation, supporting evidence and remaining gaps. If the head moved, identify stale evidence and withhold a fresh recommendation until rechecked. Never post the record yourself. Then stop.

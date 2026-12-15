@@ -45,7 +45,7 @@ Give the engineer what they need before the first code change: who the feature i
 
 Follow [references/branching.md](references/branching.md).
 
-- Take the target release from the ticket's Fix Version. If it's missing, say so and ask; don't pick a release yourself.
+- Take the target release from the ticket's Fix Version. If it's missing, ask the engineer to confirm it with the PM. Leave the release target open.
 - `git fetch --prune --tags`. Find what production runs from the deployment record or the release runbook, or ask the engineer. A release tag shows what was released, not what is deployed: use the latest one only once someone confirms it. Then check it is merged back: `git merge-base --is-ancestor <production> origin/main`.
 - List the release branches (`git branch -r --list 'origin/release*'`) and find the one for the Fix Version. If the names don't match the Fix Version, ask rather than guess.
 - Compare it with `main`: `git log --oneline origin/main..origin/<release-branch>` shows what the release already holds.

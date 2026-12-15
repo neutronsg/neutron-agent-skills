@@ -1,6 +1,6 @@
 # Release check report
 
-Use this structure. The release record is what approvers read; the sections before it are what the PM resolves first.
+Use this structure. Tie validation evidence to the candidate SHA and artifact digest or build number. Flag evidence from any other build as a gap. The release record is what approvers read; the sections before it are what the PM resolves first.
 
 ```text
 Release check: <version> on <release branch>

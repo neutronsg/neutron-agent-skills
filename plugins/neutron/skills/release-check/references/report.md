@@ -1,38 +1,12 @@
-# Release check report
+# Release decision and draft record
 
-Use this structure. Tie validation evidence to the candidate SHA and artifact digest or build number. Flag evidence from any other build as a gap. The release record is what approvers read; the sections before it are what the PM resolves first.
+Start with what blocks validation or promotion and the next action for each blocker. Distinguish an actual mismatch, an unverified critical property and optional missing paperwork. Never authorize deployment.
 
-```text
-Release check: <version> on <release branch>
-Release head: <SHA> · Production now: <tag or SHA> · Checked: <date and time>
+Keep one draft the PM can use. Include the following where relevant.
 
-Blocking: <number> mismatches, <number> tickets without evidence — or "none"
+- **Candidate.** Version, release branch, head SHA, target environment, tested artifact digest or build and current production version.
+- **Scope.** Summarize the match to the Fix Version. Name missing, partial, reverted and unexpected changes and distinguish verified patch releases.
+- **Readiness.** Link the applicable CI and validation results. Summarize material security findings and unknowns, required independent tests, remaining approvals, owners and release conditions. A different build needs fresh validation and approval.
+- **Recovery.** For each consequential change, give the containment or recovery action, what remains and who decides. Include a post-deploy success signal, observation window and owner, or flag what the team still needs to decide.
 
-Mismatches
-| Ticket or change | Problem | Where |
-|------------------|---------|-------|
-| ENG-124 | In the Fix Version, no merged PR | — |
-| a1b2c3d "fix typo" | No ticket | commit |
-
-Patch-release tickets from main (expected)
-- <KEY> (<patch version>) — or "none"
-
-Tickets
-| Ticket | Status | PR | Evidence | Not verified |
-|--------|--------|----|----------|--------------|
-
-Changes that need a recovery plan
-| Change | Where | How it is undone | What stays behind |
-|--------|-------|------------------|-------------------|
-
-Release record (draft)
-| Record | Content |
-|--------|---------|
-| Version | <branch> at <SHA>; production runs <version> at <SHA>. Artifact: <digest or build>; target: <environment>. |
-| Evidence | <CI run for the head commit; what was verified, where> |
-| Remaining gaps | <what isn't verified, and what resolves it before promotion> |
-| Recovery | <per change, from the table above> |
-| Success check | <the metric or flow to watch after deploy, for how long, and who watches> |
-```
-
-Leave Success check as a question for the team if the tickets don't suggest one. Never mark a gap as resolved without evidence.
+Group related changes. Reuse links and call out exceptions. Leave out per-ticket logs and empty tables unless the project requires them.

@@ -86,5 +86,11 @@ for (const client of ["codex", "claude"]) {
     await start(true);
     assert.equal(read(state).failures, 0);
     assert.equal(version, latest);
+    // Installed 1.6.0 clients must pick up the renamed command across a major release.
+    version = "1.6.0";
+    latest = read(join(root, ".claude-plugin/plugin.json")).version;
+    await start(true);
+    assert.equal(version, latest);
+    assert.ok(messages.at(-1).includes("updated to " + latest));
   });
 }

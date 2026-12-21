@@ -1,11 +1,11 @@
 ---
 name: release-check
-description: Before a release is validated and deployed, check that the release branch holds exactly the tickets in the Jira Fix Version, and draft the release record — version, evidence, gaps, the tested artifact, and how every migration, configuration, schedule and external-call change is undone. Use when preparing a release, release candidate or patch release. Read-only; never deploys.
+description: Read-only release readiness check. Reconcile a candidate with its Jira Fix Version, security risks, tested artifact and recovery plan. Never deploys.
 ---
 
 # Release check
 
-Prepare the release record the PM and approvers use to decide whether a release ships. Two questions decide most of it: does the branch hold exactly the tickets meant to ship, and can every change be undone or contained?
+Help the PM decide whether the candidate is ready. Consider scope, actual behaviour, security, recoverability and the exact build going to production.
 
 ## Inputs
 
@@ -46,12 +46,12 @@ Prepare the release record the PM and approvers use to decide whether a release 
   - a ticket whose Jira status says it isn't done.
 - Changes that arrived by merging `main` after an urgent patch release are expected. List them separately, with their patch version, rather than as mismatches. Confirm each patch release actually shipped (its tag or release record); a change that only claims to be a patch is a mismatch.
 
-## 4. Collect the evidence
+## 4. Decide what still needs validation
 
-- For each ticket, take the verification evidence from its PR description and review: what was checked, on which commit, and what was not verified.
-- CI for the release branch's head commit: the result, any skipped jobs and report-only scans.
-- The tested artifact: the image digest, build number or signed mobile build that passed validation, from CI or the deployment records. It must be the one that ships. A rebuild, or any change to the candidate, needs new evidence and new approval. Say if you can't find it.
-- For a go-live or a major release, the SSAT: every applicable item Closed, NA, or RA accepted by a named person. An open gap or an item still waiting for evidence blocks the release.
+- Use existing reviews and CI for the release head. Confirm each required PR review covers its final head SHA and check human approval separately. A stale report leaves that review unverified. Check required jobs, skipped checks, report-only scans and gaps that affect the candidate. No duplicate transcript or per-ticket proof table is needed.
+- Match the tested artifact digest, build number or signed mobile build to the candidate. A rebuild, even from the same commit, needs validation and approval for the new artifact.
+- For first launch, major releases and changes to trust boundaries, confirm an engineering security review covers the affected flows and deployment settings. Revisit changes since review. Include project-required independent testing, reports and client approvals. For routine changes use the relevant PR review, tests and any open risks.
+- Hold promotion for a missing required review, unresolved material risk without authorized acceptance, critical unknowns or unmet mandatory requirements. State who can resolve each and how. A person with authority records any permitted risk acceptance with mitigation, owner and follow-up. Never infer acceptance. Missing duplicate paperwork alone does not block a verified control unless the record is required.
 
 ## 5. List every change that needs a recovery plan
 
@@ -75,4 +75,4 @@ For each one, state how it is undone, what stays behind and who decides to undo 
 
 ## 6. Report
 
-Write the report in the format in [references/report.md](references/report.md), in the language the user wrote in. Put mismatches and missing evidence first: they block validation until the PM resolves them. Then stop.
+Use [the report guide](references/report.md) in the user's language. Put decisions and unresolved release conditions first.

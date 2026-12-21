@@ -1,7 +1,7 @@
 {
   "name": "neutron",
-  "description": "Neutron's engineering workflows for AI agents: PR review, project discovery, release check, release closeout and SSAT review.",
-  "version": "1.6.0",
+  "description": "Neutron's engineering workflows for AI agents: PR review, project discovery, release check, release closeout and engineering security review.",
+  "version": "2.0.0",
   "author": {
     "name": "Neutron Engineering"
   }

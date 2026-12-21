@@ -1,6 +1,6 @@
 # Safeguard checks
 
-Apply the sections the diff touches. Each has checks for the code and test cases the project's suite should hold. In the report, say which test cases exist and which are missing.
+Apply the sections the diff touches. Each has checks for the code and test cases the project's suite should hold. Highlight failures and gaps that could change the decision.
 
 ## Permissions and tenant data
 
@@ -9,6 +9,14 @@ Apply the sections the diff touches. Each has checks for the code and test cases
 - Callbacks and webhooks are verified for authenticity and replay before they change anything.
 - Expensive endpoints (search, exports, reports) have per-caller limits in the application.
 - Tests: requests with another account's and another tenant's record, owner and IDs are rejected and disclose nothing; a denied request creates no message, export, reward or partner operation.
+
+## Data, files and telemetry
+
+- Follow every writer and copy. Public content requires an explicit server-side choice. Check private originals, generated previews, exports and temporary files against the same policy, including shared caches and link expiry.
+- Compare request logging with worker failures, retries, analytics and error reporting. Check that a known synthetic event arrives without raw personal data, tokens or signed links.
+- Recheck access when delayed work runs and when its result is read. Check what persists after deletion or revocation, including device caches.
+- For AI features, trace retrieval, tool calls and model output under the acting user's permissions. A document cannot grant an agent access to another tenant or authorize a write.
+- Tests should cover denied access to originals and copies, a role change with work pending and a failure captured by the actual telemetry path.
 
 ## Database changes
 

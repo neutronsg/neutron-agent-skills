@@ -4,11 +4,17 @@ Skills for Claude Code and Codex that run Neutron's engineering workflows, from 
 
 | Skill | Use it to |
 |---|---|
-| `project-discovery` | Understand the part of a project a ticket touches, and plan its branch, before changing code |
+| `project-discovery` | Explore an unfamiliar flow and resolve branch questions when needed |
 | `pr-review` | Review a PR against its Jira ticket and recommend whether to merge it |
 | `release-check` | Check a release holds exactly its Fix Version's tickets, and draft its release record |
 | `release-closeout` | After a release, align the repo's docs with the code in a docs-only PR |
-| `ssat-review` | Check a system against its SSAT checklist with evidence before go-live or a major release |
+| `security-review` | Review data flows, permissions and deployed controls before go-live, after major changes or periodically |
+
+## Upgrading to 2.0
+
+The security command is now `/security-review` in Claude Code and `$neutron:security-review` in Codex. Update saved prompts that called `ssat-review`. The old command was removed. Start with the system or feature. No spreadsheet is needed. Include client requirements when they apply.
+
+For example, ask “Review how private attachments and their previews are stored and shared. Identify material risks and what remains unverified.” The skill is read-only.
 
 ## Install
 

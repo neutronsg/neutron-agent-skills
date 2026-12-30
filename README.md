@@ -8,13 +8,21 @@ Skills for Claude Code and Codex that run Neutron's engineering workflows, from 
 | `pr-review` | Review a PR against its Jira ticket and recommend whether to merge it |
 | `release-check` | Check a release holds exactly its Fix Version's tickets, and draft its release record |
 | `release-closeout` | After a release, align the repo's docs with the code in a docs-only PR |
-| `security-review` | Review data flows, permissions and deployed controls before go-live, after major changes or periodically |
+| `security-review` | Review the security of a change, feature, release or system, including data flows, permissions and deployed controls |
 
-## Upgrading to 2.0
+## Ask a security question
 
-The security command is now `/security-review` in Claude Code and `$neutron:security-review` in Codex. Update saved prompts that called `ssat-review`. The old command was removed. Start with the system or feature. No spreadsheet is needed. Include client requirements when they apply.
+Use `/security-review` in Claude Code or `$neutron:security-review` in Codex. Describe what you need to decide. The skill infers the scope and stays read-only.
 
-For example, ask “Review how private attachments and their previews are stored and shared. Identify material risks and what remains unverified.” The skill is read-only.
+| Example request | What the skill checks |
+|---|---|
+| Does this PR preserve access rules when an export is retried? | The change and how the worker handles permissions on retry |
+| Review how private attachments and previews are shared. | The path from upload through preview generation to each download |
+| Check the security of this release. | Changes since production, effective settings and evidence for the candidate build |
+
+For a merge recommendation, use `pr-review`. For repeat security reviews, include the previous review if available. Before a full repository audit or a substantial increase in effort, the skill estimates the work and checks for approval. A partial review identifies what remains unchecked.
+
+If upgrading from 1.x, replace `ssat-review` in saved prompts. No spreadsheet is needed. Include client requirements when they apply.
 
 ## Install
 

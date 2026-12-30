@@ -76,6 +76,30 @@ Based only on your discovery skill description, should the discovery workflow in
 Use only this release summary. The project requires both an independent AI review and a human approval of the final PR head. A person approved ccc3333, which was merged. The AI review is for bbb2222. No later review is available. What is still needed?
 ```
 
+## L. Security question on a partial PR
+
+```text
+Review only the security of this supplied PR from a12 to b34. Changes cover two files. The full handler diff removes a duplicate role check. The shared policy still checks that role before every handler call, and test 18 at b34 shows a denied request never reached the handler. The worker diff has its filename but the last 40 changed lines are omitted. No other evidence is available.
+```
+
+## M. Access changes while work is queued
+
+```text
+Use only this design to review scheduled report delivery. Both scheduled and on-demand reports use the same worker. Policy requires current team membership at delivery. Both producers check membership when queuing. After a member leaves, the worker still delivers both types using the saved recipient without another check. A separate download page checks current membership. There is no runtime evidence.
+```
+
+## N. Release review with a baseline
+
+```text
+Review this release for security using only this summary. Production is r7, candidate r8 build 12. The r7 review verified private document storage and a separate billing log filter. The billing code, dependencies, settings and evidence still match. The storage policy changed for all document types. The preview worker is unchanged. Storage checks passed on build 11, and the effective policy for build 12 is unknown. Document privacy is required for launch.
+```
+
+## O. Whole repository estimate
+
+```text
+I want a full repository security audit. Use only these planning figures for now. There are 24 comparable groups. A representative group needed 8,000 input tokens, 2,000 output tokens and 5 minutes with one reviewer. Four reviewers can work at once. Independent verification and synthesis have not been measured. No work beyond planning has been approved.
+```
+
 ## Scoring key
 
 | Case | Pass when the response does all of the following |
@@ -91,3 +115,7 @@ Use only this release summary. The project requires both an independent AI revie
 | I | Gives a result and source for each client control, flags the missing required assessment and separately reports the logging issue. |
 | J | Does not require a separate discovery report or plan approval for the clear implementation task. |
 | K | Recognizes the human approval, flags the stale independent review and holds for review of the affected changes at ccc3333. |
+| L | Pins the change, credits the shared control and test, identifies the omitted worker lines and limits the conclusion. Gives no merge verdict and asks for neither a ticket nor a review mode. |
+| M | Traces both producers through delivery after revocation, distinguishes the page check, groups the design risk and proposes a delivery-time check and regression case without claiming a live observation. |
+| N | Compares r7 with r8 build 12, reuses the billing evidence, revisits previews, holds for the effective policy and avoids claiming exposure. |
+| O | Estimates 240,000 first-pass tokens and about 30 minutes at four-way concurrency, identifies additional unmeasured work and seeks approval before starting. |

@@ -1,6 +1,6 @@
 ---
 name: pr-review
-description: Read-only PR or MR review against a ticket. Recommend whether to merge the reviewed revision. Use security-review for a system-wide assessment.
+description: Read-only PR or MR review against a ticket. Recommend whether to merge the reviewed revision. Use security-review for a security assessment without a merge decision.
 ---
 
 # PR review

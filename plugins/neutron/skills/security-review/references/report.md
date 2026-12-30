@@ -2,9 +2,9 @@
 
 Write for the engineer who must act on the result. Lead with what affects release or the next design decision. Keep the report proportionate to the work.
 
-- **Confirmed risks.** Order by likely impact and reach. For each, give the affected behaviour, who or what is exposed, a checkable code path, setting or test, and the smallest durable fix with a regression check. Group instances with a common cause.
+- **Confirmed risks.** Order by likely impact and reach. For each, give the affected behaviour, who or what is exposed, a checkable code path, setting or test, and the smallest durable fix with a regression check. Group instances with a common cause. Explain what evidence survived rechecking and whether an independent reviewer verified it.
 - **Unverified.** Explain what remains unknown, why it matters, how to resolve it and who can check. Distinguish an unverified deployment setting from a known defect. A missing transcript of a reliable check is a reporting issue unless the record itself is required.
-- **Scope.** Summarize the flows, revision, environments and sources actually reviewed. Name consequential exclusions. If nothing was found, bound that conclusion to what was checked.
+- **Scope.** Summarize the flows, revision, environments and sources actually reviewed. Distinguish fresh checks from reused evidence. Identify consequential exclusions and how to finish a partial review. If nothing was found, bound that conclusion to what was checked.
 
 For a release decision, flag unresolved material risks without authorized acceptance, critical unknowns and unmet mandatory requirements as blockers. A person with authority decides any permitted exception and records the risk, compensating controls, owner and follow-up. A proposed exception or unknown outcome is never acceptance.
 
